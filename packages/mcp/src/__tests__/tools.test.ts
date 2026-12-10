@@ -69,6 +69,37 @@ describe('get_url', () => {
     })
   })
 
+  it('an app named by alias while another app also takes the given params: the pick stands, the rival as an option', () => {
+    expect(
+      getUrl(given(), {
+        env: 'alpha-integration-01',
+        app: 'desk',
+        params: { orderId: '7' },
+      }),
+    ).toEqual({
+      url: 'https://orders-alpha1.example.test/order/7',
+      ehUrl: `${EH}/env/alpha-integration-01/app/orders@order/sub/7`,
+      env: 'alpha-integration-01',
+      app: 'orders',
+      params: { orderId: '7' },
+      jump: 'orders@order',
+      options: { app: [{ slug: 'billing', name: 'Billing Console' }] },
+    })
+  })
+
+  it.each([
+    ['named by slug', { app: 'orders', params: { orderId: '7' } }],
+    [
+      'named by alias, no other app takes the param',
+      { app: 'desk', params: { caseId: '7' } },
+    ],
+    ['named by alias, no params', { app: 'desk' }],
+  ])('an app %s: no app options', (_, args) => {
+    expect(
+      getUrl(given(), { env: 'alpha-integration-01', ...args }).options?.app,
+    ).toBeUndefined()
+  })
+
   it('a param the page needs is missing: no url, missingParams, the home page meanwhile', () => {
     expect(
       getUrl(given(), {

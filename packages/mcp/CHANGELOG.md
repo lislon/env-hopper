@@ -1,5 +1,15 @@
 # @env-hopper/mcp
 
+## 2.9.4
+
+### Patch Changes
+
+- [#435](https://github.com/lislon/env-hopper/pull/435) [`e0000be`](https://github.com/lislon/env-hopper/commit/e0000be563ba559785b46dd5dc93a1d420d12832) Thanks [@lislon](https://github.com/lislon)! - `get_url` names the other apps when `app` matched only through an alias and another app has a page that takes the same params, so an agent that guessed a generic alias (such as one shared word for two similar UIs) sees that a second app could answer. Picks by slug or name, and alias picks with no rival, still return no options.
+
+- Updated dependencies []:
+  - @env-hopper/backend-core@2.9.4
+  - @env-hopper/shared-core@2.9.4
+
 ## 2.9.3
 
 ### Patch Changes

@@ -1,5 +1,13 @@
 # @env-hopper/backend-core
 
+## 2.9.4
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @env-hopper/shared-core@2.9.4
+  - @env-hopper/table-sync@2.9.4
+
 ## 2.9.3
 
 ### Patch Changes

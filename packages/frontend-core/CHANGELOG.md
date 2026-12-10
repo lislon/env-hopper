@@ -1,5 +1,7 @@
 # @env-hopper/frontend-core
 
+## 2.9.4
+
 ## 2.9.3
 
 ### Patch Changes

@@ -136,6 +136,32 @@ function resolveApp(
   return m.picked ? appOf(d, m.picked) : undefined
 }
 
+/**
+ * An alias can be a generic word that names one app while another app's page
+ * takes the same params ("kafka" for one of two Kafka UIs). Those other apps.
+ * Only for an alias pick: options on every confident pick make agents over-ask.
+ */
+function aliasRivals(
+  d: McpData,
+  app: McpApp,
+  query: string,
+  takenCount: (j: McpJump) => number,
+): Array<MatchOption> {
+  const glue = (s: string) => s.toLowerCase().replaceAll(/[^\p{L}\p{N}]/gu, '')
+  const q = glue(query)
+  const byAlias =
+    ![app.slug, app.name].some((t) => glue(t) === q) &&
+    app.aliases.some((t) => glue(t) === q)
+  if (!byAlias) return []
+  const best = (slug: string) =>
+    Math.max(0, ...jumpsOf(d, slug).map(takenCount))
+  const mine = best(app.slug)
+  if (!mine) return []
+  return d.apps
+    .filter((a) => a.slug !== app.slug && best(a.slug) >= mine)
+    .map((a) => ({ slug: a.slug, name: a.name }))
+}
+
 export interface GetUrlArgs {
   env?: string
   app?: string
@@ -183,6 +209,9 @@ export function getUrl(d: McpData, args: GetUrlArgs): McpResult {
           jumpsOf(d, slug).some((j) => takenCount(j) > 0),
         )
       : undefined
+  if (app && args.app !== undefined && !out.options?.app) {
+    setOptions(out, 'app', aliasRivals(d, app, args.app, takenCount))
+  }
 
   // An app that matched nothing leaves nothing to look the jump up in.
   let jump: McpJump | undefined
